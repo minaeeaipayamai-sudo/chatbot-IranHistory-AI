@@ -1,0 +1,576 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+}
+
+body.checking-account #guestButtons,
+body.checking-account #userAccount {
+    visibility: hidden !important;
+}
+
+/* پس زمینه */
+.background {
+    width: 100%;
+    height: 100%;
+    background-image: url("images/iranian_heritage_persepolis.png");
+    background-size: 170%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* هدر */
+.header {
+    width: 97%;
+    min-height: 85px;
+    position: absolute;
+    top: 15px;
+    left: 1.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 25px;
+    direction: ltr;
+    background: rgba(25, 22, 19, 0.94);
+    border: 5px solid rgba(220, 177, 99, 0.8);
+    border-radius: 40px;
+    z-index: 20;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* لوگو */
+.logo {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    direction: rtl;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    width: 165px;
+}
+
+.logo-text h2 {
+    font-family: Georgia;
+    font-size: 30px;
+    font-weight: bold;
+    color: #D4AF65;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* منوی اصلی */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.menu a {
+    text-decoration: none;
+    color: #D4AF65;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    position: relative;
+}
+
+.menu a i {
+    font-size: 23px;
+}
+
+.menu a:hover {
+    color: #FFFFFF;
+}
+
+.menu .active:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: -5px;
+    width: 140%;
+    height: 3px;
+    background-color: #D4AF65;
+}
+
+/* دکمه های ورود و ثبت نام */
+.account-buttons {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.account-buttons a {
+    text-decoration: none;
+}
+
+.account-buttons button {
+    background: transparent;
+    color: #D4AF65;
+    border: 2px solid #D4AF65;
+    border-radius: 20px;
+    padding: 14px 18px;
+    font-size: 17px;
+    font-family: Arial;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.account-buttons button i {
+    font-size: 20px;
+}
+
+.account-buttons button:hover {
+    background-color: #D4AF65;
+    color: #1A0D06;
+    box-shadow: 0 0 12px #D4AF65;
+}
+
+.account-buttons::after {
+    content: "";
+    position: absolute;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 55px;
+    background-color: #D4AF65;
+}
+
+/* منوی زبان */
+.language-dropdown {
+    position: absolute;
+    top: 100px;
+    right: 15px;
+    width: 190px;
+    z-index: 100;
+    font-family: Tahoma;
+}
+
+.language-button {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(25, 17, 10, 0.95);
+    color: #f3dba8;
+    border: 1px solid #d6ad60;
+    border-radius: 25px;
+    font-family: Tahoma;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.language-button:hover {
+    background: #352416;
+}
+
+.language-options {
+    display: none;
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 100%;
+    background: rgba(25, 17, 10, 0.97);
+    border: 1px solid #d6ad60;
+    border-radius: 15px;
+    padding: 5px 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.language-options.show {
+    display: block;
+}
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 5px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(214, 173, 96, 0.5);
+    transition: 0.3s;
+}
+
+.language-option:last-child {
+    border-bottom: none;
+}
+
+.language-option:hover {
+    background: rgba(214, 173, 96, 0.15);
+    border-radius: 8px;
+}
+
+.language-flag {
+    font-size: 25px;
+}
+
+.language-symbol img {
+    width: 30px;
+    text-align: center;
+    font-size: 28px;
+    color: #d6ad60;
+}
+
+.language-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #f3dba8;
+}
+
+.language-info strong {
+    font-size: 14px;
+}
+
+.language-info small {
+    font-size: 10px;
+    color: #c4a878;
+}
+
+/* بخش چت */
+.chat-container {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 650px;
+    text-align: center;
+    color: white;
+}
+
+.chat-container h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.chat-container p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #eeeeee;
+}
+
+.chat-box {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 65px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.chat-box textarea {
+    flex: 1;
+    height: 45px;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: white;
+    font-size: 16px;
+    font-family: Tahoma;
+}
+
+.chat-box textarea::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.chat-box button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 14px;
+    background: #d6ad60;
+    color: #17243b;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.upload-btn {
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+/* پروفایل کاربر */
+.user-account {
+    position: relative;
+}
+
+.profile-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #c9a45c;
+    background: linear-gradient(135deg, #e6c77e, #a47c39);
+    color: #17243b;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.profile-circle:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px #c9a45c;
+}
+
+/* منوی بازشونده حساب */
+.account-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 210px;
+    padding: 10px;
+    background: #17243b;
+    border: 1px solid #c9a45c;
+    border-radius: 12px;
+    overflow: visible;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.account-menu.show {
+    display: block;
+}
+
+.user-account:hover .account-menu {
+    display: block;
+}
+/* منوی پروفایل */
+
+.chat-profile {
+    position: relative;
+    width: 100%;
+}
+
+.profile-menu-button {
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: 1px solid #c9a64b;
+    border-radius: 8px;
+    color: white;
+    font-family: Tahoma;
+    cursor: pointer;
+}
+
+.profile-menu-button:hover {
+    background: rgba(201, 166, 75, 0.2);
+}
+
+.profile-menu {
+    display: none;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: #101d32;
+    border: 1px solid #c9a64b;
+    border-radius: 10px;
+}
+
+.profile-menu.show {
+    display: block;
+}
+
+.chat-profile-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #ddd;
+    font-size: 13px;
+}
+
+.chat-profile-name strong {
+    color: #d8b45a;
+    direction: ltr;
+    overflow-wrap: anywhere;
+}
+
+
+.account-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 240px;
+    padding: 15px;
+    background: #17243b;
+    border: 1px solid #d7b56d;
+    border-radius: 10px;
+    z-index: 1000;
+}
+
+.account-menu.show {
+    display: block;
+}
+
+.account-menu-top {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    direction: rtl;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* دایره با حرف اول اسم */
+.menu-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #d7b56d;
+    color: #17243b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+    order: 1;
+}
+
+.account-username {
+    color: white;
+    font-size: 16px;
+    flex: 1;
+    text-align: right;
+    order: 2;
+}
+
+.account-menu-top a {
+    flex-basis: 100%;
+    order: 3;
+    color: #e5c27b;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 12px 5px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.account-menu button {
+    display: block;
+    width: 85%;
+    margin: 8px auto 0;
+    padding: 10px;
+    font-size: 15px;
+    background: transparent;
+    border: 1px solid #d7b56d;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url("images/iranian_heritage_persepolis.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #101827;
+}
+@media screen and (max-width: 768px) {
+    body {
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+/* تبلت */
+@media (max-width: 1024px) {
+    .header {
+        width: 95%;
+    }
+
+    .chat-container {
+        width: 85%;
+    }
+
+    .chat-box {
+        width: 100%;
+    }
+}
+
+/* موبایل */
+@media (max-width: 768px) {
+    .header {
+        width: 94%;
+        padding: 10px;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 60px;
+    }
+
+    .chat-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .chat-box {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .account-buttons {
+        gap: 6px;
+    }
+
+    .language-dropdown {
+        position: relative;
+        margin: 10px auto;
+    }
+
+    .mobile-navigation {
+        display: block;
+    }
+}

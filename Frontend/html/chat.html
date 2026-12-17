@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IranHistory AI | چت</title>
+
+    <link rel="stylesheet" href="../css/chat.css">
+</head>
+
+<body style="visibility: hidden;">
+
+    <div class="chat-container">
+
+        <!-- نوار کناری -->
+        <aside class="sidebar">
+
+            <h2>IranHistory AI</h2>
+
+            <button class="new-chat" id="newChat" type="button" data-key="newChat">
+                + گفت‌وگوی جدید
+            </button>
+
+            <h3 data-key="history">تاریخچه گفت‌وگوها</h3>
+
+            <div class="history-list" id="historyList"></div>
+
+            <!-- بخش پایین سایدبار -->
+            <div class="sidebar-bottom">
+
+                <a href="./index.html" data-key="home">
+                    بازگشت به صفحه اصلی
+                </a>
+
+            </div>
+
+            <!-- پروفایل کاربر -->
+            <div class="sidebar-profile" id="userAccount">
+
+                <button class="profile-circle" id="accountButton" type="button">
+                    <span id="avatarInitial">؟</span>
+                </button>
+
+                <span class="sidebar-username" id="menuUsername">
+                    نام کاربری
+                </span>
+
+                <!-- منوی پروفایل -->
+                <div class="account-menu" id="accountMenu">
+
+                    <a href="./profile.html">
+                        ویرایش اطلاعات
+                    </a>
+
+                    <button type="button" id="logoutButton">
+                        خروج از حساب
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- محیط اصلی چت -->
+        <main class="chat-main">
+
+            <!-- هدر -->
+            <header class="chat-header">
+
+                <button id="sidebarToggle" type="button">☰</button>
+
+                <h3 data-key="title">
+                    دستیار هوشمند تاریخ ایران
+                </h3>
+
+                <!-- انتخاب زبان -->
+                <div class="language-dropdown">
+
+                    <button class="language-button" id="languageButton" type="button">
+
+                        <span id="selectedLanguage">فارسی</span>
+                        <span>⌄</span>
+
+                    </button>
+
+                    <div class="language-options" id="languageOptions">
+
+                        <div class="language-option" data-code="fa">
+                            🇮🇷 فارسی
+                        </div>
+
+                        <div class="language-option" data-code="parsi">
+                            🏛️ پارسی
+                        </div>
+
+                        <div class="language-option" data-code="en">
+                            🇬🇧 English
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- پیام‌ها -->
+            <section class="messages" id="messages">
+
+                <div class="welcome">
+
+                    <h1 data-key="welcome">
+                        به IranHistory AI خوش آمدید
+                    </h1>
+
+                    <p data-key="description">
+                        درباره تاریخ، تمدن و فرهنگ ایران سؤال کنید.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- کادر ارسال پیام -->
+            <footer class="chat-footer">
+
+                <!-- پیش‌نمایش فایل -->
+                <div class="file-preview" id="filePreview" style="display: none;">
+
+                    <img
+                        id="imagePreview"
+                        src=""
+                        alt="پیش‌نمایش تصویر"
+                        style="display: none;"
+                    >
+
+                    <span id="fileName"></span>
+
+                    <button type="button" id="removeFile" title="حذف فایل">
+                        ×
+                    </button>
+
+                </div>
+
+
+                <div class="input-box">
+
+                    <textarea
+                        id="messageInput"
+                        data-placeholder="question"
+                        placeholder="پیام خود را بنویسید..."
+                        rows="1"></textarea>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".pdf,.docx,.txt,.png,.jpg,.jpeg"
+                        hidden
+                    >
+
+                    <button type="button" id="fileButton" title="انتخاب فایل">
+                        📎
+                    </button>
+
+                    <button id="sendButton" type="button">
+                        ➤
+                    </button>
+
+                </div>
+
+                <p>IranHistory AI</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- بررسی ورود و اجرای چت -->
+    <script>
+
+        fetch("/profile", {
+
+            method: "GET",
+            credentials: "include"
+
+        })
+
+        .then(function(response) {
+
+            if (!response.ok) {
+
+                window.location.replace("./login.html");
+                return null;
+
+            }
+
+            return response.json();
+
+        })
+
+        .then(function(user) {
+
+            if (!user) return;
+
+            // نمایش صفحه پس از تأیید ورود
+            document.body.style.visibility = "visible";
+
+            // اجرای فایل چت فقط یک بار
+            var chatScript = document.createElement("script");
+
+            chatScript.src = "../js/chat.js";
+
+            document.body.appendChild(chatScript);
+
+        })
+
+        .catch(function(error) {
+
+            console.log("Login error:", error);
+
+            window.location.replace("./login.html");
+
+        });
+
+    </script>
+
+</body>
+</html>
